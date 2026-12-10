@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Portfolio dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff;color:#222222;font-family:Inter,-apple-system,system-ui,Roboto,"Helvetica Neue",sans-serif}
+a{color:#222222}a:hover{color:#3f3f3f}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid #dddddd;border-radius:14px;font-size:14px;line-height:1.43}
+.t th{text-align:left;font-weight:500;color:#6a6a6a;font-size:13px;padding:12px 16px;border-bottom:1px solid #dddddd;background:#f7f7f7}
+.t td{padding:14px 16px;border-bottom:1px solid #ebebeb;vertical-align:middle}
+.t tbody tr:last-child td{border-bottom:0}
+.navlink{font-size:16px;font-weight:600;color:#6a6a6a;text-decoration:none;padding:26px 0 24px;border-bottom:2px solid transparent}
+.navlink:hover{color:#222222}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #ffffff;">
+
+<header style="border-bottom: 1px solid #dddddd; background: #ffffff;">
+<div style="max-width: 1280px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #222222;">
+<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#d9472b"></circle><circle cx="9" cy="11" r="2.5" fill="#ffffff"></circle><circle cx="19" cy="11" r="2.5" fill="#ffffff"></circle><circle cx="14" cy="19" r="2.5" fill="#ffffff"></circle><path d="M9 11L14 19L19 11" stroke="#ffffff" stroke-width="1.5" fill="none"></path></svg>
+<span style="font-size: 20px; font-weight: 700; letter-spacing: -0.3px;">pmsaggr</span>
+</a>
+<nav aria-label="Main" style="display: flex; gap: 32px; flex-wrap: wrap;">
+<a class="navlink" href="Main.dc.html" style="color: #222222; border-bottom-color: #222222;">Overview</a>
+<a class="navlink" href="Property.dc.html">Properties</a>
+<a class="navlink" href="#events">Events</a>
+<a class="navlink" href="Agent.dc.html" style="display: flex; align-items: center; gap: 6px;">Agents <span style="font-size: 9px; font-weight: 700; letter-spacing: 0.32px; text-transform: uppercase; color: #222222; border: 1px solid #dddddd; border-radius: 9999px; padding: 2px 6px;">New</span></a>
+</nav>
+<div style="display: flex; align-items: center; gap: 12px;">
+<button type="button" style="height: 40px; padding: 0 20px; border: 0; border-radius: 9999px; background: #d9472b; color: #ffffff; font: 500 14px Inter, sans-serif; cursor: pointer;">Connect a PMS</button>
+<button type="button" aria-label="Account" style="width: 40px; height: 40px; border-radius: 9999px; border: 1px solid #dddddd; background: #ffffff; font: 600 14px Inter, sans-serif; color: #222222;">AN</button>
+</div>
+</div>
+</header>
+
+<main style="max-width: 1280px; margin: 0 auto; padding: 40px 24px 64px; display: flex; flex-direction: column; gap: 32px;">
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px;">
+<div style="display: flex; flex-direction: column; gap: 6px;">
+<h1 style="margin: 0; font-size: 28px; font-weight: 700; line-height: 1.2;">Portfolio</h1>
+<p style="margin: 0; font-size: 14px; color: #6a6a6a;">6 properties across 5 PMS providers · live</p>
+</div>
+<div role="search" style="display: flex; align-items: center; gap: 8px; border: 1px solid #dddddd; border-radius: 9999px; padding: 6px 6px 6px 20px; box-shadow: rgba(0,0,0,0.02) 0 0 0 1px, rgba(0,0,0,0.04) 0 2px 6px 0;">
+<label for="q" style="font-size: 13px; font-weight: 500; color: #6a6a6a;">Find</label>
+<input id="q" type="search" placeholder="Property, reservation or guest" style="border: 0; outline: none; font: 400 14px Inter, sans-serif; color: #222222; width: 240px; background: transparent;">
+<button type="button" aria-label="Search" style="width: 36px; height: 36px; border-radius: 9999px; border: 0; background: #222222; display: flex; align-items: center; justify-content: center;"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="#ffffff" stroke-width="1.8" fill="none"></circle><path d="M11 11L14.5 14.5" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"></path></svg></button>
+</div>
+</div>
+
+<nav aria-label="Filter by PMS" style="display: flex; flex-wrap: wrap; gap: 8px;">
+<button type="button" style="height: 36px; padding: 0 16px; border-radius: 9999px; border: 1px solid #222222; background: #222222; color: #ffffff; font: 500 14px Inter, sans-serif;">All PMS</button>
+<button type="button" style="height: 36px; padding: 0 16px; border-radius: 9999px; border: 1px solid #dddddd; background: #ffffff; color: #222222; font: 500 14px Inter, sans-serif;">Apaleo</button>
+<button type="button" style="height: 36px; padding: 0 16px; border-radius: 9999px; border: 1px solid #dddddd; background: #ffffff; color: #222222; font: 500 14px Inter, sans-serif;">Mews</button>
+<button type="button" style="height: 36px; padding: 0 16px; border-radius: 9999px; border: 1px solid #dddddd; background: #ffffff; color: #222222; font: 500 14px Inter, sans-serif;">Cloudbeds</button>
+<button type="button" style="height: 36px; padding: 0 16px; border-radius: 9999px; border: 1px solid #dddddd; background: #ffffff; color: #222222; font: 500 14px Inter, sans-serif;">Guesty</button>
+<button type="button" style="height: 36px; padding: 0 16px; border-radius: 9999px; border: 1px solid #dddddd; background: #ffffff; color: #222222; font: 500 14px Inter, sans-serif;">Hostaway</button>
+<button type="button" style="height: 36px; padding: 0 16px; border-radius: 9999px; border: 1px solid #dddddd; background: #ffffff; color: #222222; font: 500 14px Inter, sans-serif;">eZee</button>
+</nav>
+
+<section aria-label="Key figures" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 16px;">
+<div style="border: 1px solid #dddddd; border-radius: 14px; padding: 20px 24px; display: flex; flex-direction: column; gap: 6px;">
+<span style="font-size: 14px; font-weight: 500; color: #6a6a6a;">Events today</span>
+<span style="font-size: 32px; font-weight: 700; letter-spacing: -0.5px;">4,812</span>
+<span style="font-size: 13px; color: #6a6a6a;">91% pushed, 9% polled</span>
+</div>
+<div style="border: 1px solid #dddddd; border-radius: 14px; padding: 20px 24px; display: flex; flex-direction: column; gap: 6px;">
+<span style="font-size: 14px; font-weight: 500; color: #6a6a6a;">Open alerts</span>
+<span style="font-size: 32px; font-weight: 700; letter-spacing: -0.5px; color: #c13515;">3</span>
+<span style="font-size: 13px; color: #6a6a6a;">1 needs approval</span>
+</div>
+<div style="border: 1px solid #dddddd; border-radius: 14px; padding: 20px 24px; display: flex; flex-direction: column; gap: 6px;">
+<span style="font-size: 14px; font-weight: 500; color: #6a6a6a;">Processes in real time</span>
+<span style="font-size: 32px; font-weight: 700; letter-spacing: -0.5px;">27 / 36</span>
+<span style="font-size: 13px; color: #6a6a6a;">The rest polled every 5 min</span>
+</div>
+<div style="border: 1px solid #dddddd; border-radius: 14px; padding: 20px 24px; display: flex; flex-direction: column; gap: 6px;">
+<span style="font-size: 14px; font-weight: 500; color: #6a6a6a;">Event lag, p95</span>
+<span style="font-size: 32px; font-weight: 700; letter-spacing: -0.5px;">42 s</span>
+<span style="font-size: 13px; color: #6a6a6a;">Last reconciliation 3 min ago</span>
+</div>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start;">
+
+<section aria-labelledby="props-h" style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px;">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px;">
+<h2 id="props-h" style="margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.18px;">Properties</h2>
+<a href="Property.dc.html" style="font-size: 14px;">View all</a>
+</div>
+<div style="overflow-x: auto;">
+<table class="t" style="min-width: 720px;">
+<thead><tr>
+<th scope="col" style="width: 28%;">Property</th>
+<th scope="col" style="width: 14%;">PMS</th>
+<th scope="col" style="width: 16%;">Connection</th>
+<th scope="col" style="width: 20%;">Real-time coverage</th>
+<th scope="col" style="width: 12%;">Last event</th>
+<th scope="col" style="width: 10%;">Alerts</th>
+</tr></thead>
+<tbody>
+<tr>
+<th scope="row" style="text-align: left; font-weight: 600;"><div style="display: flex; flex-direction: column;"><a href="Property.dc.html" style="text-decoration: none;">Villa Sawah Ubud</a><span style="font-size: 13px; font-weight: 400; color: #6a6a6a;">Ubud, Bali · 8 units</span></div></th>
+<td>Guesty</td>
+<td><div style="display: flex; align-items: center; gap: 8px;"><span style="width: 8px; height: 8px; border-radius: 9999px; background: #1f7a4d;"></span>Webhooks</div></td>
+<td><div style="display: flex; align-items: center; gap: 10px;"><div style="flex: 1; height: 6px; border-radius: 9999px; background: #ebebeb;"><div style="width: 67%; height: 6px; border-radius: 9999px; background: #222222;"></div></div><span style="font-size: 13px;">4 / 6</span></div></td>
+<td style="color: #6a6a6a;">12 s ago</td>
+<td><span style="display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 9999px; background: #fdecea; color: #b32505; font-size: 12px; font-weight: 600;">2</span></td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left; font-weight: 600;"><div style="display: flex; flex-direction: column;"><span>Kayu Manis Seminyak</span><span style="font-size: 13px; font-weight: 400; color: #6a6a6a;">Seminyak, Bali · 42 rooms</span></div></th>
+<td>Mews</td>
+<td><div style="display: flex; align-items: center; gap: 8px;"><span style="width: 8px; height: 8px; border-radius: 9999px; background: #1f7a4d;"></span>Webhooks + WebSocket</div></td>
+<td><div style="display: flex; align-items: center; gap: 10px;"><div style="flex: 1; height: 6px; border-radius: 9999px; background: #ebebeb;"><div style="width: 83%; height: 6px; border-radius: 9999px; background: #222222;"></div></div><span style="font-size: 13px;">5 / 6</span></div></td>
+<td style="color: #6a6a6a;">3 s ago</td>
+<td style="color: #6a6a6a;">None</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left; font-weight: 600;"><div style="display: flex; flex-direction: column;"><span>Hotel Taman Sari Yogyakarta</span><span style="font-size: 13px; font-weight: 400; color: #6a6a6a;">Yogyakarta · 64 rooms</span></div></th>
+<td>Cloudbeds</td>
+<td><div style="display: flex; align-items: center; gap: 8px;"><span style="width: 8px; height: 8px; border-radius: 9999px; background: #1f7a4d;"></span>Webhooks</div></td>
+<td><div style="display: flex; align-items: center; gap: 10px;"><div style="flex: 1; height: 6px; border-radius: 9999px; background: #ebebeb;"><div style="width: 67%; height: 6px; border-radius: 9999px; background: #222222;"></div></div><span style="font-size: 13px;">4 / 6</span></div></td>
+<td style="color: #6a6a6a;">1 min ago</td>
+<td style="color: #6a6a6a;">None</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left; font-weight: 600;"><div style="display: flex; flex-direction: column;"><span>Senja Lombok Resort</span><span style="font-size: 13px; font-weight: 400; color: #6a6a6a;">Senggigi, Lombok · 30 rooms</span></div></th>
+<td>Apaleo</td>
+<td><div style="display: flex; align-items: center; gap: 8px;"><span style="width: 8px; height: 8px; border-radius: 9999px; background: #1f7a4d;"></span>Webhooks</div></td>
+<td><div style="display: flex; align-items: center; gap: 10px;"><div style="flex: 1; height: 6px; border-radius: 9999px; background: #ebebeb;"><div style="width: 100%; height: 6px; border-radius: 9999px; background: #222222;"></div></div><span style="font-size: 13px;">6 / 6</span></div></td>
+<td style="color: #6a6a6a;">8 s ago</td>
+<td style="color: #6a6a6a;">None</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left; font-weight: 600;"><div style="display: flex; flex-direction: column;"><span>Rumah Canggu Villas</span><span style="font-size: 13px; font-weight: 400; color: #6a6a6a;">Canggu, Bali · 12 units</span></div></th>
+<td>Hostaway</td>
+<td><div style="display: flex; align-items: center; gap: 8px;"><span style="width: 8px; height: 8px; border-radius: 9999px; background: #1f7a4d;"></span>Webhooks</div></td>
+<td><div style="display: flex; align-items: center; gap: 10px;"><div style="flex: 1; height: 6px; border-radius: 9999px; background: #ebebeb;"><div style="width: 50%; height: 6px; border-radius: 9999px; background: #222222;"></div></div><span style="font-size: 13px;">3 / 6</span></div></td>
+<td style="color: #6a6a6a;">40 s ago</td>
+<td style="color: #6a6a6a;">None</td>
+</tr>
+<tr>
+<th scope="row" style="text-align: left; font-weight: 600;"><div style="display: flex; flex-direction: column;"><span>Graha Malioboro Hotel</span><span style="font-size: 13px; font-weight: 400; color: #6a6a6a;">Yogyakarta · 88 rooms</span></div></th>
+<td>eZee</td>
+<td><div style="display: flex; align-items: center; gap: 8px;"><span style="width: 8px; height: 8px; border-radius: 9999px; background: #a35a00;"></span>Polling, 5 min</div></td>
+<td><div style="display: flex; align-items: center; gap: 10px;"><div style="flex: 1; height: 6px; border-radius: 9999px; background: #ebebeb;"><div style="width: 0%; height: 6px; border-radius: 9999px; background: #222222;"></div></div><span style="font-size: 13px;">0 / 6</span></div></td>
+<td style="color: #6a6a6a;">4 min ago</td>
+<td><span style="display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 9999px; background: #fdecea; color: #b32505; font-size: 12px; font-weight: 600;">1</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<aside style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 32px;">
+
+<section aria-labelledby="alerts-h" style="display: flex; flex-direction: column; gap: 12px;">
+<h2 id="alerts-h" style="margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.18px;">Alerts</h2>
+<div style="border: 1px solid #dddddd; border-radius: 14px; padding: 16px 20px; display: flex; flex-direction: column; gap: 8px;">
+<div style="display: flex; justify-content: space-between; gap: 12px;"><span style="font-size: 15px; font-weight: 600;">2 reservations stuck unconfirmed</span><span style="font-size: 12px; font-weight: 600; color: #b32505;">High</span></div>
+<span style="font-size: 14px; color: #3f3f3f;">Villa Sawah Ubud · status not confirmed for more than 24 h</span>
+<div style="display: flex; gap: 16px;"><a href="Agent.dc.html" style="font-size: 14px; font-weight: 500;">Ask agent</a><a href="Property.dc.html" style="font-size: 14px; color: #6a6a6a;">Open property</a></div>
+</div>
+<div style="border: 1px solid #dddddd; border-radius: 14px; padding: 16px 20px; display: flex; flex-direction: column; gap: 8px;">
+<div style="display: flex; justify-content: space-between; gap: 12px;"><span style="font-size: 15px; font-weight: 600;">Night audit not seen</span><span style="font-size: 12px; font-weight: 600; color: #a35a00;">Medium</span></div>
+<span style="font-size: 14px; color: #3f3f3f;">Graha Malioboro Hotel · no folio close after 02:00</span>
+<div style="display: flex; gap: 16px;"><a href="#" style="font-size: 14px; font-weight: 500;">Run reconciliation</a></div>
+</div>
+<div style="border: 1px solid #dddddd; border-radius: 14px; padding: 16px 20px; display: flex; flex-direction: column; gap: 8px;">
+<div style="display: flex; justify-content: space-between; gap: 12px;"><span style="font-size: 15px; font-weight: 600;">Rate change awaits approval</span><span style="font-size: 12px; font-weight: 600; color: #6a6a6a;">Approval</span></div>
+<span style="font-size: 14px; color: #3f3f3f;">Agent proposed a weekend rate for Villa Sawah Ubud</span>
+<div style="display: flex; gap: 16px;"><a href="Agent.dc.html" style="font-size: 14px; font-weight: 500;">Review</a></div>
+</div>
+</section>
+
+<section id="events" aria-labelledby="stream-h" style="display: flex; flex-direction: column; gap: 12px;">
+<div style="display: flex; align-items: center; justify-content: space-between;">
+<h2 id="stream-h" style="margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.18px;">Live events</h2>
+<span style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #6a6a6a;"><span style="width: 8px; height: 8px; border-radius: 9999px; background: #d9472b;"></span>Streaming</span>
+</div>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column;">
+<li style="display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid #ebebeb;"><span style="font-size: 13px; color: #6a6a6a; width: 44px; flex: none;">14:32</span><div style="display: flex; flex-direction: column; gap: 2px; min-width: 0;"><code style="font: 500 13px ui-monospace, Menlo, monospace;">reservation.checked_in</code><span style="font-size: 13px; color: #6a6a6a;">Kayu Manis Seminyak · Mews · push</span></div></li>
+<li style="display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid #ebebeb;"><span style="font-size: 13px; color: #6a6a6a; width: 44px; flex: none;">14:32</span><div style="display: flex; flex-direction: column; gap: 2px; min-width: 0;"><code style="font: 500 13px ui-monospace, Menlo, monospace;">folio.posted</code><span style="font-size: 13px; color: #6a6a6a;">Senja Lombok Resort · Apaleo · push</span></div></li>
+<li style="display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid #ebebeb;"><span style="font-size: 13px; color: #6a6a6a; width: 44px; flex: none;">14:31</span><div style="display: flex; flex-direction: column; gap: 2px; min-width: 0;"><code style="font: 500 13px ui-monospace, Menlo, monospace;">reservation.created</code><span style="font-size: 13px; color: #6a6a6a;">Villa Sawah Ubud · Guesty · push</span></div></li>
+<li style="display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid #ebebeb;"><span style="font-size: 13px; color: #6a6a6a; width: 44px; flex: none;">14:30</span><div style="display: flex; flex-direction: column; gap: 2px; min-width: 0;"><code style="font: 500 13px ui-monospace, Menlo, monospace;">rate.changed</code><span style="font-size: 13px; color: #6a6a6a;">Graha Malioboro Hotel · eZee · poll diff</span></div></li>
+<li style="display: flex; gap: 12px; padding: 12px 0;"><span style="font-size: 13px; color: #6a6a6a; width: 44px; flex: none;">14:29</span><div style="display: flex; flex-direction: column; gap: 2px; min-width: 0;"><code style="font: 500 13px ui-monospace, Menlo, monospace;">room.status_changed</code><span style="font-size: 13px; color: #6a6a6a;">Hotel Taman Sari Yogyakarta · Cloudbeds · push</span></div></li>
+</ol>
+</section>
+
+</aside>
+</div>
+
+<p style="margin: 0; font-size: 13px; color: #6a6a6a;">Sample data for the mockup. Properties and figures are illustrative.</p>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1380}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

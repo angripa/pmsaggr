@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin: platform health</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff;color:#222222;font-family:Inter,-apple-system,system-ui,Roboto,"Helvetica Neue",sans-serif}
+a{color:#222222}a:hover{color:#3f3f3f}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid #dddddd;border-radius:14px;font-size:14px;line-height:1.43}
+.t th{text-align:left;font-weight:500;color:#6a6a6a;font-size:13px;padding:12px 16px;border-bottom:1px solid #dddddd;background:#f7f7f7}
+.t td{padding:14px 16px;border-bottom:1px solid #ebebeb;vertical-align:middle}
+.t tbody tr:last-child td{border-bottom:0}
+.snav{display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:8px;font-size:15px;font-weight:500;color:#c1c1c1;text-decoration:none}
+.snav:hover{background:#3f3f3f;color:#ffffff}
+.sgroup{margin:0 0 6px;padding:0 12px;font-size:12px;font-weight:700;color:#929292;text-transform:uppercase;letter-spacing:0.32px}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #ffffff; display: flex; flex-wrap: wrap;">
+
+<aside aria-label="Admin navigation" style="flex: 1 1 240px; box-sizing: border-box; background: #222222; color: #ffffff; padding: 24px 16px; display: flex; flex-direction: column; gap: 28px;">
+<a href="AdminOverview.dc.html" style="display: flex; align-items: center; gap: 10px; padding: 0 8px; text-decoration: none; color: #ffffff;">
+<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#d9472b"></circle><circle cx="9" cy="11" r="2.5" fill="#ffffff"></circle><circle cx="19" cy="11" r="2.5" fill="#ffffff"></circle><circle cx="14" cy="19" r="2.5" fill="#ffffff"></circle><path d="M9 11L14 19L19 11" stroke="#ffffff" stroke-width="1.5" fill="none"></path></svg>
+<span style="font-size: 20px; font-weight: 700; letter-spacing: -0.3px;">pmsaggr</span>
+<span style="font-size: 11px; font-weight: 700; letter-spacing: 0.32px; text-transform: uppercase; border: 1px solid #6a6a6a; border-radius: 9999px; padding: 3px 8px; color: #ffffff;">Admin</span>
+</a>
+<nav aria-label="Admin" style="display: flex; flex-direction: column; gap: 24px;">
+<div style="display: flex; flex-direction: column; gap: 2px;">
+<p class="sgroup">Operate</p>
+<a class="snav" href="AdminOverview.dc.html" aria-current="page" style="background: #3f3f3f; color: #ffffff;"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10h4l2-5 4 10 2-5h4"></path></svg>Health</a>
+<a class="snav" href="#providers"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2v4M13 2v4M5 6h10v3a5 5 0 0 1-10 0zM10 14v4"></path></svg>Providers</a>
+<a class="snav" href="#pipeline"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h14M3 10h14M3 15h9"></path></svg>Pipeline</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px;">
+<p class="sgroup">Customers</p>
+<a class="snav" href="AdminTenants.dc.html"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="7" r="3"></circle><path d="M2 17c0-3 3-5 6-5s6 2 6 5M14 4a3 3 0 0 1 0 6M16 12c1.5.6 2.5 2 2.5 4"></path></svg>Tenants</a>
+<a class="snav" href="#"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="16" height="12" rx="2"></rect><path d="M2 8h16"></path></svg>Billing</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px;">
+<p class="sgroup">Security</p>
+<a class="snav" href="#"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="12" height="16" rx="2"></rect><path d="M7 7h6M7 10h6M7 13h4"></path></svg>Audit log</a>
+</div>
+</nav>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 12px; padding: 16px 8px 0; border-top: 1px solid #3f3f3f;">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #c1c1c1;"><span style="width: 8px; height: 8px; border-radius: 9999px; background: #2fb873;"></span>Production · ap-southeast-3</span>
+<div style="display: flex; align-items: center; gap: 10px;"><span style="width: 32px; height: 32px; border-radius: 9999px; border: 1px solid #6a6a6a; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600;">AN</span><span style="font-size: 14px;">Platform admin</span></div>
+</div>
+</aside>
+
+<div style="flex: 999 1 560px; min-width: 0;">
+<main style="max-width: 1280px; margin: 0 auto; padding: 40px 32px 64px; display: flex; flex-direction: column; gap: 40px;">
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px;">
+<div style="display: flex; flex-direction: column; gap: 6px;">
+<h1 style="margin: 0; font-size: 28px; font-weight: 700; line-height: 1.2;">Platform health</h1>
+<p style="margin: 0; font-size: 14px; color: #6a6a6a;">All tenants, all providers · last 24 hours</p>
+</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap;">
+<button type="button" style="height: 36px; padding: 0 16px; border-radius: 9999px; border: 1px solid #222222; background: #222222; color: #ffffff; font: 500 14px Inter, sans-serif;">24 h</button>
+<button type="button" style="height: 36px; padding: 0 16px; border-radius: 9999px; border: 1px solid #dddddd; background: #ffffff; color: #222222; font: 500 14px Inter, sans-serif;">7 days</button>
+<button type="button" style="height: 36px; padding: 0 16px; border-radius: 9999px; border: 1px solid #dddddd; background: #ffffff; color: #222222; font: 500 14px Inter, sans-serif;">30 days</button>
+</div>
+</div>
+
+<section aria-label="Key figures" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 16px;">
+<div style="border: 1px solid #dddddd; border-radius: 14px; padding: 20px 24px; display: flex; flex-direction: column; gap: 6px;">
+<span style="font-size: 14px; font-weight: 500; color: #6a6a6a;">Active tenants</span>
+<span style="font-size: 32px; font-weight: 700; letter-spacing: -0.5px;">48</span>
+<span style="font-size: 13px; color: #6a6a6a;">312 connected properties</span>
+</div>
+<div style="border: 1px solid #dddddd; border-radius: 14px; padding: 20px 24px; display: flex; flex-direction: column; gap: 6px;">
+<span style="font-size: 14px; font-weight: 500; color: #6a6a6a;">Events processed</span>
+<span style="font-size: 32px; font-weight: 700; letter-spacing: -0.5px;">1.24M</span>
+<span style="font-size: 13px; color: #6a6a6a;">0.02% duplicates dropped</span>
+</div>
+<div style="border: 1px solid #dddddd; border-radius: 14px; padding: 20px 24px; display: flex; flex-direction: column; gap: 6px;">
+<span style="font-size: 14px; font-weight: 500; color: #6a6a6a;">Dead-letter queue</span>
+<span style="font-size: 32px; font-weight: 700; letter-spacing: -0.5px; color: #c13515;">37</span>
+<span style="font-size: 13px; color: #6a6a6a;">31 from one Cloudbeds tenant</span>
+</div>
+<div style="border: 1px solid #dddddd; border-radius: 14px; padding: 20px 24px; display: flex; flex-direction: column; gap: 6px;">
+<span style="font-size: 14px; font-weight: 500; color: #6a6a6a;">MCP tool calls</span>
+<span style="font-size: 32px; font-weight: 700; letter-spacing: -0.5px;">18,406</span>
+<span style="font-size: 13px; color: #6a6a6a;">212 writes, all approved by a person</span>
+</div>
+</section>
+
+<section id="providers" aria-labelledby="prov-h" style="display: flex; flex-direction: column; gap: 12px;">
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<h2 id="prov-h" style="margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.18px;">Providers</h2>
+<p style="margin: 0; font-size: 14px; color: #6a6a6a;">Partner access and delivery health per PMS integration.</p>
+</div>
+<div style="overflow-x: auto;">
+<table class="t" style="min-width: 960px;">
+<thead><tr>
+<th scope="col" style="width: 16%;">Provider</th>
+<th scope="col" style="width: 20%;">Partner access</th>
+<th scope="col" style="width: 12%;">Properties</th>
+<th scope="col" style="width: 12%;">Delivery mode</th>
+<th scope="col" style="width: 12%;">Success, 24 h</th>
+<th scope="col" style="width: 10%;">Lag p95</th>
+<th scope="col" style="width: 18%;">Notes</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row" style="text-align: left; font-weight: 600;">Apaleo</th><td><span style="display: inline-flex; align-items: center; gap: 6px;"><span style="width: 8px; height: 8px; border-radius: 9999px; background: #1f7a4d;"></span>Self-serve, live</span></td><td>41</td><td>Push</td><td>99.98%</td><td>18 s</td><td style="color: #6a6a6a;">None</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 600;">Mews</th><td><span style="display: inline-flex; align-items: center; gap: 6px;"><span style="width: 8px; height: 8px; border-radius: 9999px; background: #a35a00;"></span>Certification in review</span></td><td>22</td><td>Push + WebSocket</td><td>99.91%</td><td>9 s</td><td style="color: #6a6a6a;">Demo tenants only until certified</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 600;">Cloudbeds</th><td><span style="display: inline-flex; align-items: center; gap: 6px;"><span style="width: 8px; height: 8px; border-radius: 9999px; background: #1f7a4d;"></span>Partner, live</span></td><td>57</td><td>Push</td><td style="color: #b32505; font-weight: 600;">97.40%</td><td>51 s</td><td style="color: #b32505;">Token expired for 1 tenant</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 600;">Guesty</th><td><span style="display: inline-flex; align-items: center; gap: 6px;"><span style="width: 8px; height: 8px; border-radius: 9999px; background: #1f7a4d;"></span>Open API, live</span></td><td>96</td><td>Push, signed</td><td>99.95%</td><td>22 s</td><td style="color: #6a6a6a;">Near 15 requests/s limit at peak</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 600;">Hostaway</th><td><span style="display: inline-flex; align-items: center; gap: 6px;"><span style="width: 8px; height: 8px; border-radius: 9999px; background: #1f7a4d;"></span>Open API, live</span></td><td>63</td><td>Push, Basic auth</td><td>99.89%</td><td>30 s</td><td style="color: #a35a00;">4 tenants on legacy webhooks, removed 2027</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 600;">eZee Absolute</th><td><span style="display: inline-flex; align-items: center; gap: 6px;"><span style="width: 8px; height: 8px; border-radius: 9999px; background: #1f7a4d;"></span>Partner key, live</span></td><td>33</td><td>Poll, 5 min</td><td>99.70%</td><td>4 min</td><td style="color: #6a6a6a;">Polling only</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 600;">Oracle OHIP</th><td><span style="display: inline-flex; align-items: center; gap: 6px;"><span style="width: 8px; height: 8px; border-radius: 9999px; background: #c1c1c1;"></span>Not applied</span></td><td>0</td><td>Stream</td><td style="color: #6a6a6a;">None</td><td style="color: #6a6a6a;">None</td><td style="color: #6a6a6a;">Needs Oracle Professional Services</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 600;">Duetto (RMS)</th><td><span style="display: inline-flex; align-items: center; gap: 6px;"><span style="width: 8px; height: 8px; border-radius: 9999px; background: #c1c1c1;"></span>Partnership talks</span></td><td>0</td><td>Partner API</td><td style="color: #6a6a6a;">None</td><td style="color: #6a6a6a;">None</td><td style="color: #6a6a6a;">Rate loop, phase 4</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<div id="pipeline" style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start;">
+
+<section aria-labelledby="dlq-h" style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 12px;">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+<h2 id="dlq-h" style="margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.18px;">Dead-letter queue</h2>
+<button type="button" style="height: 40px; padding: 0 20px; border: 0; border-radius: 8px; background: #d9472b; color: #ffffff; font: 500 14px Inter, sans-serif; cursor: pointer;">Retry all 37</button>
+</div>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border: 1px solid #dddddd; border-radius: 14px; overflow: clip;">
+<li style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; border-bottom: 1px solid #ebebeb;"><div style="display: flex; flex-direction: column; gap: 2px; min-width: 0;"><span style="font-size: 15px; font-weight: 500;">31 × <code style="font: 500 13px ui-monospace, Menlo, monospace;">reservation.status_changed</code></span><span style="font-size: 13px; color: #6a6a6a;">Nusantara Hotels Group · Cloudbeds · 401 Unauthorized when fetching details</span></div><div style="display: flex; gap: 8px;"><button type="button" style="height: 36px; padding: 0 14px; border: 1px solid #222222; border-radius: 8px; background: #ffffff; font: 500 14px Inter, sans-serif; color: #222222;">Ask tenant to reconnect</button><button type="button" style="height: 36px; padding: 0 14px; border: 1px solid #dddddd; border-radius: 8px; background: #ffffff; font: 500 14px Inter, sans-serif; color: #222222;">Retry</button></div></li>
+<li style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; border-bottom: 1px solid #ebebeb;"><div style="display: flex; flex-direction: column; gap: 2px; min-width: 0;"><span style="font-size: 15px; font-weight: 500;">4 × <code style="font: 500 13px ui-monospace, Menlo, monospace;">calendar.updated</code></span><span style="font-size: 13px; color: #6a6a6a;">Bali Villa Collective · Guesty · 429 rate limited, backoff exhausted</span></div><div style="display: flex; gap: 8px;"><button type="button" style="height: 36px; padding: 0 14px; border: 1px solid #dddddd; border-radius: 8px; background: #ffffff; font: 500 14px Inter, sans-serif; color: #222222;">Retry</button></div></li>
+<li style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px;"><div style="display: flex; flex-direction: column; gap: 2px; min-width: 0;"><span style="font-size: 15px; font-weight: 500;">2 × <code style="font: 500 13px ui-monospace, Menlo, monospace;">folio.posted</code></span><span style="font-size: 13px; color: #6a6a6a;">Senja Hospitality · Apaleo · schema mismatch, unknown charge type</span></div><div style="display: flex; gap: 8px;"><button type="button" style="height: 36px; padding: 0 14px; border: 1px solid #dddddd; border-radius: 8px; background: #ffffff; font: 500 14px Inter, sans-serif; color: #222222;">Inspect payload</button></div></li>
+</ol>
+</section>
+
+<aside style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 24px;">
+<section aria-labelledby="rec-h" style="border: 1px solid #dddddd; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 12px;">
+<h2 id="rec-h" style="margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.18px;">Reconciliation</h2>
+<dl style="margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 10px 16px; font-size: 14px;">
+<dt style="color: #6a6a6a;">Last full run</dt><dd style="margin: 0; text-align: right;">03:00, 41 min</dd>
+<dt style="color: #6a6a6a;">Missed events found</dt><dd style="margin: 0; text-align: right;">12, all replayed</dd>
+<dt style="color: #6a6a6a;">Next run</dt><dd style="margin: 0; text-align: right;">03:00 tomorrow</dd>
+</dl>
+<button type="button" style="height: 44px; border: 1px solid #222222; border-radius: 8px; background: #ffffff; color: #222222; font: 500 15px Inter, sans-serif; cursor: pointer;">Run now</button>
+</section>
+<section aria-labelledby="dep-h" style="border: 1px solid #dddddd; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 10px;">
+<h2 id="dep-h" style="margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.18px;">Vendor changes</h2>
+<div style="display: flex; flex-direction: column; gap: 2px; padding-bottom: 10px; border-bottom: 1px solid #ebebeb;"><span style="font-size: 14px; font-weight: 500;">Hostaway legacy webhooks removed in 2027</span><span style="font-size: 13px; color: #6a6a6a;">4 tenants to migrate to the unified webhook</span></div>
+<div style="display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 14px; font-weight: 500;">Mews certification review</span><span style="font-size: 13px; color: #6a6a6a;">Production access blocked until approved</span></div>
+</section>
+</aside>
+</div>
+
+<p style="margin: 0; font-size: 13px; color: #6a6a6a;">Sample data for the mockup. Tenants and figures are illustrative.</p>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1400}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

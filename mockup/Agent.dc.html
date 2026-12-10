@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AI agent console</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff;color:#222222;font-family:Inter,-apple-system,system-ui,Roboto,"Helvetica Neue",sans-serif}
+a{color:#222222}a:hover{color:#3f3f3f}
+.navlink{font-size:16px;font-weight:600;color:#6a6a6a;text-decoration:none;padding:26px 0 24px;border-bottom:2px solid transparent}
+.navlink:hover{color:#222222}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #ffffff;">
+
+<header style="border-bottom: 1px solid #dddddd; background: #ffffff;">
+<div style="max-width: 1280px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #222222;">
+<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#d9472b"></circle><circle cx="9" cy="11" r="2.5" fill="#ffffff"></circle><circle cx="19" cy="11" r="2.5" fill="#ffffff"></circle><circle cx="14" cy="19" r="2.5" fill="#ffffff"></circle><path d="M9 11L14 19L19 11" stroke="#ffffff" stroke-width="1.5" fill="none"></path></svg>
+<span style="font-size: 20px; font-weight: 700; letter-spacing: -0.3px;">pmsaggr</span>
+</a>
+<nav aria-label="Main" style="display: flex; gap: 32px; flex-wrap: wrap;">
+<a class="navlink" href="Main.dc.html">Overview</a>
+<a class="navlink" href="Property.dc.html">Properties</a>
+<a class="navlink" href="Main.dc.html">Events</a>
+<a class="navlink" href="Agent.dc.html" style="display: flex; align-items: center; gap: 6px; color: #222222; border-bottom-color: #222222;">Agents <span style="font-size: 9px; font-weight: 700; letter-spacing: 0.32px; text-transform: uppercase; color: #222222; border: 1px solid #dddddd; border-radius: 9999px; padding: 2px 6px;">New</span></a>
+</nav>
+<div style="display: flex; align-items: center; gap: 12px;">
+<button type="button" style="height: 40px; padding: 0 20px; border: 0; border-radius: 9999px; background: #d9472b; color: #ffffff; font: 500 14px Inter, sans-serif; cursor: pointer;">Connect a PMS</button>
+<button type="button" aria-label="Account" style="width: 40px; height: 40px; border-radius: 9999px; border: 1px solid #dddddd; background: #ffffff; font: 600 14px Inter, sans-serif; color: #222222;">AN</button>
+</div>
+</div>
+</header>
+
+<main style="max-width: 1280px; margin: 0 auto; padding: 32px 24px 64px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start;">
+
+<section aria-labelledby="chat-h" style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px;">
+<div style="display: flex; flex-direction: column; gap: 6px;">
+<h1 id="chat-h" style="margin: 0; font-size: 28px; font-weight: 700; line-height: 1.2;">Agent console</h1>
+<p style="margin: 0; font-size: 14px; color: #6a6a6a;">Any MCP client can use these tools. Every PMS behind them answers the same way.</p>
+</div>
+
+<div style="align-self: flex-end; max-width: 560px; background: #f2f2f2; border-radius: 20px; padding: 14px 18px; font-size: 16px; line-height: 1.5;">Why does Villa Sawah Ubud have two reservations still unconfirmed?</div>
+
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px;">
+<div style="border: 1px solid #dddddd; border-radius: 14px; padding: 12px 16px; display: flex; flex-direction: column; gap: 4px;">
+<div style="display: flex; justify-content: space-between; gap: 12px;"><code style="font: 600 13px ui-monospace, Menlo, monospace;">list_alerts</code><span style="font-size: 12px; color: #6a6a6a;">read · 140 ms</span></div>
+<code style="font: 400 13px ui-monospace, Menlo, monospace; color: #6a6a6a;">{ property: "villa-sawah-ubud", status: "open" }</code>
+</div>
+<div style="border: 1px solid #dddddd; border-radius: 14px; padding: 12px 16px; display: flex; flex-direction: column; gap: 4px;">
+<div style="display: flex; justify-content: space-between; gap: 12px;"><code style="font: 600 13px ui-monospace, Menlo, monospace;">get_reservations</code><span style="font-size: 12px; color: #6a6a6a;">read · Guesty · 380 ms</span></div>
+<code style="font: 400 13px ui-monospace, Menlo, monospace; color: #6a6a6a;">{ property: "villa-sawah-ubud", status: "not_confirmed" }</code>
+</div>
+<div style="font-size: 16px; line-height: 1.5; color: #222222; display: flex; flex-direction: column; gap: 10px;">
+<p style="margin: 0;">Both are bank-transfer bookings from the direct website. The deposits arrived yesterday but nobody marked them confirmed in the PMS.</p>
+<p style="margin: 0;">I can confirm both now. This changes reservation status, so it needs your approval.</p>
+</div>
+</div>
+
+<div style="max-width: 720px; border: 2px solid #222222; border-radius: 14px; padding: 20px 24px; display: flex; flex-direction: column; gap: 14px;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+<span style="font-size: 16px; font-weight: 600;">Approve 2 changes</span>
+<code style="font: 600 13px ui-monospace, Menlo, monospace;">update_reservation_status</code>
+</div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column;">
+<li style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #ebebeb; font-size: 14px;"><span>Reservation GY-20481 · 3 nights from 18 Dec</span><span style="color: #6a6a6a;">not_confirmed → confirmed</span></li>
+<li style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; font-size: 14px;"><span>Reservation GY-20493 · 5 nights from 22 Dec</span><span style="color: #6a6a6a;">not_confirmed → confirmed</span></li>
+</ul>
+<div style="display: flex; gap: 12px; flex-wrap: wrap;">
+<button type="button" style="height: 48px; padding: 0 24px; border: 0; border-radius: 8px; background: #d9472b; color: #ffffff; font: 500 16px Inter, sans-serif; cursor: pointer;">Approve</button>
+<button type="button" style="height: 48px; padding: 0 24px; border: 1px solid #222222; border-radius: 8px; background: #ffffff; color: #222222; font: 500 16px Inter, sans-serif; cursor: pointer;">Reject</button>
+</div>
+</div>
+
+<form style="display: flex; align-items: center; gap: 8px; border: 1px solid #dddddd; border-radius: 9999px; padding: 6px 6px 6px 20px; max-width: 720px; box-shadow: rgba(0,0,0,0.02) 0 0 0 1px, rgba(0,0,0,0.04) 0 2px 6px 0;">
+<label for="ask" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">Ask the agent</label>
+<input id="ask" type="text" placeholder="Ask about any property, reservation or rate" style="flex: 1; border: 0; outline: none; font: 400 15px Inter, sans-serif; color: #222222; background: transparent; min-width: 0;">
+<button type="button" aria-label="Send" style="width: 40px; height: 40px; border-radius: 9999px; border: 0; background: #222222; display: flex; align-items: center; justify-content: center;"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3L12.5 7.5" stroke="#ffffff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+</form>
+</section>
+
+<aside style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 24px;">
+
+<section aria-labelledby="tools-h" style="border: 1px solid #dddddd; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 12px;">
+<h2 id="tools-h" style="margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.18px;">MCP tools</h2>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column;">
+<li style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #ebebeb;"><code style="font: 500 13px ui-monospace, Menlo, monospace;">get_reservations</code><span style="font-size: 13px; color: #6a6a6a;">Read</span></li>
+<li style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #ebebeb;"><code style="font: 500 13px ui-monospace, Menlo, monospace;">get_availability</code><span style="font-size: 13px; color: #6a6a6a;">Read</span></li>
+<li style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #ebebeb;"><code style="font: 500 13px ui-monospace, Menlo, monospace;">get_folio</code><span style="font-size: 13px; color: #6a6a6a;">Read</span></li>
+<li style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #ebebeb;"><code style="font: 500 13px ui-monospace, Menlo, monospace;">list_alerts</code><span style="font-size: 13px; color: #6a6a6a;">Read</span></li>
+<li style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #ebebeb;"><code style="font: 500 13px ui-monospace, Menlo, monospace;">update_rate</code><span style="font-size: 13px; font-weight: 600; color: #b32505;">Write, approval</span></li>
+<li style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #ebebeb;"><code style="font: 500 13px ui-monospace, Menlo, monospace;">update_reservation_status</code><span style="font-size: 13px; font-weight: 600; color: #b32505;">Write, approval</span></li>
+<li style="display: flex; justify-content: space-between; gap: 12px; padding: 10px 0;"><code style="font: 500 13px ui-monospace, Menlo, monospace;">set_room_status</code><span style="font-size: 13px; font-weight: 600; color: #b32505;">Write, approval</span></li>
+</ul>
+</section>
+
+<section aria-labelledby="audit-h" style="border: 1px solid #dddddd; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 12px;">
+<h2 id="audit-h" style="margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.18px;">Audit log</h2>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column;">
+<li style="display: flex; flex-direction: column; gap: 2px; padding: 10px 0; border-bottom: 1px solid #ebebeb;"><span style="font-size: 14px;">Rate proposal for 20 to 21 Dec, pending</span><span style="font-size: 13px; color: #6a6a6a;">Villa Sawah Ubud · today 13:58</span></li>
+<li style="display: flex; flex-direction: column; gap: 2px; padding: 10px 0; border-bottom: 1px solid #ebebeb;"><span style="font-size: 14px;">Room 214 set to clean, approved by AN</span><span style="font-size: 13px; color: #6a6a6a;">Hotel Taman Sari · today 11:20</span></li>
+<li style="display: flex; flex-direction: column; gap: 2px; padding: 10px 0;"><span style="font-size: 14px;">Rate change rejected by AN</span><span style="font-size: 13px; color: #6a6a6a;">Kayu Manis Seminyak · yesterday 17:45</span></li>
+</ol>
+</section>
+
+</aside>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
