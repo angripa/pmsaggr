@@ -81,6 +81,7 @@ Each story maps to a requirement ID in the next section.
 - As an operations manager, I connect my Guesty and Cloudbeds accounts myself in under 10 minutes. (FR-2)
 - As an operations manager, I see every property's health on one dashboard and get alerted when a reservation is unconfirmed for more than 24 hours. (FR-5, FR-6)
 - As an owner, I ask an AI agent why bookings are stuck and approve the fix it proposes. (FR-7, FR-8)
+- As an owner, I give front-desk staff access to their own property only, so they never see other properties' guests. (FR-16)
 
 **Platform admin**
 
@@ -89,7 +90,7 @@ Each story maps to a requirement ID in the next section.
 
 ## Functional requirements
 
-Ten P0 requirements define the MVP; P1 items ship during pilots; P2 waits for product-market fit.
+Eleven P0 requirements define the MVP; P1 items ship during pilots; P2 waits for product-market fit.
 
 | ID | Requirement | Acceptance criteria | Priority |
 | --- | --- | --- | --- |
@@ -108,6 +109,7 @@ Ten P0 requirements define the MVP; P1 items ship during pilots; P2 waits for pr
 | FR-13 | MVP providers | Apaleo, Mews, Cloudbeds, Guesty, Hostaway | P0 MVP must |
 | FR-14 | SEA providers | eZee Absolute, then Beds24, Hotelogix, Little Hotelier after access is confirmed | P1 MVP should |
 | FR-15 | RMS rate loop | Feed PMS data to Duetto and other RMSs; write their rate decisions back to the PMS | P2 Later |
+| FR-16 | Property-level access | Owner invites people and gives each a role (Owner, Manager, Front desk, Viewer) and a set of properties; every screen, API key, alert and assistant answer is limited to those properties; only Owner and Manager approve assistant changes | P0 MVP must |
 
 ## Non-functional requirements
 
@@ -120,7 +122,7 @@ These are MVP targets to be confirmed against pilot traffic.
 | Delivery | At least once, idempotency key on every event, 7-day replay, zero loss after nightly reconciliation |
 | Scale | 1,000 properties and 5M events/day without re-architecture |
 | Rate limits | Respect every provider's limits per tenant credential (Guesty 15 requests/s); queue and back off, never drop |
-| Security | Tenant isolation on every query; PMS credentials encrypted with a KMS key; signed outbound webhooks; SSO and MFA for admins |
+| Security | Tenant and property isolation on every query; PMS credentials encrypted with a KMS key; signed outbound webhooks; SSO and MFA for admins |
 | Privacy | Indonesia PDP law compliance; data stored in-region (Jakarta); guest personal data minimised and masked for support |
 | Auditability | Every admin action and every agent write logged immutably with actor, input and result |
 | Operability | Per-provider dashboards, alerts on success rate and lag, runbooks for each provider |
@@ -147,7 +149,7 @@ flowchart TD
     G1{{"Gate: 3 pilot letters of intent"}}
     M1["M1 Foundation · Feb to Mar 2027<br/>Core platform, Apaleo and Guesty adapters, event pipeline, REST API v0, sandbox<br/>FR-1, FR-3, FR-4, FR-9"]
     G2{{"Gate: events from 2 PMSs in one stream, no loss after reconciliation"}}
-    M2["M2 Private beta · Apr to Jun 2027<br/>Mews, Cloudbeds, Hostaway; dashboard, alerts, MCP read tools, admin portal<br/>5 pilot tenants · FR-2, FR-5, FR-6, FR-7, FR-10, FR-13"]
+    M2["M2 Private beta · Apr to Jun 2027<br/>Mews, Cloudbeds, Hostaway; dashboard, alerts, MCP read tools, admin portal<br/>5 pilot tenants · FR-2, FR-5, FR-6, FR-7, FR-10, FR-13, FR-16"]
     G3{{"Gate: 5 paying pilots and 99.9% delivery for 30 days"}}
     M3["M3 General availability · Jul 2027<br/>Self-serve onboarding, billing, MCP write tools with approval, eZee adapter<br/>FR-8, FR-11, FR-12, FR-14"]
     M0 --> G1 --> M1 --> G2 --> M2 --> G3 --> M3

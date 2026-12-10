@@ -96,7 +96,7 @@ Twelve logical services, grouped into five backend deployables plus the web app 
 | --- | --- | --- | --- |
 | api | Public REST API over the canonical model; turns write requests into workflow commands | Read access to canonical tables | `api` |
 | connect | PMS connection flows (OAuth 2.0, API keys), credential storage, token refresh triggers | `connections`, encrypted credentials | `api` |
-| tenancy | Tenants, users, plans, API keys, usage metering | `tenants`, `api_keys`, `usage` | `api` |
+| tenancy | Tenants, users, property memberships and roles (FR-16), plans, API keys, usage metering | `tenants`, `memberships`, `api_keys`, `usage` | `api` |
 | audit | Append-only log of admin actions and agent writes | `audit_log` | `api` |
 | ingest | Receives PMS webhooks, WebSockets and streams; verifies signatures; archives raw payloads; publishes raw events | S3 raw archive | `ingest` |
 | normalizer | Maps raw events to canonical entities, deduplicates, upserts the canonical store, publishes canonical events | Canonical tables, `events` | `worker` |
@@ -226,6 +226,7 @@ All providers map into one tenant-scoped model; every record keeps its source pr
 | Folio / Charge | id, reservation_id, amount, type, posted_at | |
 | RoomStatus | unit_id, state, updated_at | `clean`, `dirty`, `inspected`, `out_of_order` |
 | Event | id, tenant_id, type, entity_ref, occurred_at, source, idempotency_key | Partitioned by day; 7-day hot window, then S3 |
+| Membership | user_id, tenant_id, role, property_ids | Roles: owner, manager, front_desk, viewer; owner covers all properties (FR-16) |
 
 Canonical event envelope sent to customers and stored internally:
 
@@ -258,11 +259,12 @@ The MCP server is a thin, stateless layer over the public API: it never talks to
 
 ## Multi-tenancy and security
 
-Tenant isolation is enforced at three layers so one bug cannot leak another tenant's data.
+Tenant and property isolation are enforced at four layers so one bug cannot leak another tenant's data.
 
 1. **Edge:** every request resolves to one tenant from its API key, OAuth token or session; the tenant ID travels in a signed internal header.
 2. **Service:** every query and NATS subject is tenant-scoped (`canonical.{tenant}.{property}.{type}`).
 3. **Database:** PostgreSQL row-level security on `tenant_id`; each request sets `app.tenant_id` and policies reject anything else.
+4. **Property (FR-16):** every user and API key carries a role and a set of property IDs from `memberships`; the API adds `property_id = ANY(:allowed)` to every query, alerts and events are delivered only for allowed properties, and `AgentWrite` checks that the approver is an owner or manager of that property.
 
 Other controls:
 

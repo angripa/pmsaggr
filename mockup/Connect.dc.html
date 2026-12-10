@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Connect a system</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff;color:#222222;font-family:Inter,-apple-system,system-ui,Roboto,"Helvetica Neue",sans-serif}
+a{color:#222222}a:hover{color:#3f3f3f}
+.cnav{display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:8px;font-size:15px;font-weight:500;color:#3f3f3f;text-decoration:none}
+.cnav:hover{background:#f7f7f7;color:#222222}
+.cgroup{margin:0 0 6px;padding:0 12px;font-size:12px;font-weight:700;color:#6a6a6a;text-transform:uppercase;letter-spacing:0.32px}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #ffffff; display: flex; flex-wrap: wrap;">
+
+<aside aria-label="Main navigation" style="flex: 1 1 248px; box-sizing: border-box; background: #ffffff; border-right: 1px solid #dddddd; padding: 24px 16px; display: flex; flex-direction: column; gap: 24px;">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; padding: 0 8px; text-decoration: none; color: #222222;">
+<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#d9472b"></circle><circle cx="9" cy="11" r="2.5" fill="#ffffff"></circle><circle cx="19" cy="11" r="2.5" fill="#ffffff"></circle><circle cx="14" cy="19" r="2.5" fill="#ffffff"></circle><path d="M9 11L14 19L19 11" stroke="#ffffff" stroke-width="1.5" fill="none"></path></svg>
+<span style="font-size: 20px; font-weight: 700; letter-spacing: -0.3px;">pmsaggr</span>
+</a>
+<button type="button" aria-label="Change property" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; height: 56px; padding: 0 14px; border: 1px solid #dddddd; border-radius: 14px; background: #ffffff; text-align: left; cursor: pointer; font-family: inherit;"><span style="display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 12px; font-weight: 500; color: #6a6a6a;">Viewing</span><span style="font-size: 15px; font-weight: 600; color: #222222;">All properties (6)</span></span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="#222222" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"></path></svg></button>
+<nav aria-label="Main" style="display: flex; flex-direction: column; gap: 20px;">
+<div style="display: flex; flex-direction: column; gap: 2px;">
+<a class="cnav" href="Main.dc.html"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="6" rx="1.5"></rect><rect x="11" y="3" width="6" height="6" rx="1.5"></rect><rect x="3" y="11" width="6" height="6" rx="1.5"></rect><rect x="11" y="11" width="6" height="6" rx="1.5"></rect></svg>Overview</a>
+<a class="cnav" href="Property.dc.html"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17V4h8v13M12 8h4v9M2 17h16M7 7h2M7 10h2M7 13h2"></path></svg>Properties</a>
+<a class="cnav" href="Main.dc.html#attention"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 14V9a5 5 0 0 1 10 0v5l1.5 2h-13zM8 18h4"></path></svg>Alerts<span style="margin-left: auto; min-width: 22px; height: 22px; padding: 0 7px; box-sizing: border-box; border-radius: 9999px; background: #d9472b; color: #ffffff; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center;">3</span></a>
+<a class="cnav" href="Agent.dc.html"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H8l-4 3v-3H5a2 2 0 0 1-2-2z"></path></svg>Assistant</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px;">
+<p class="cgroup">Setup</p>
+<a class="cnav" href="Connect.dc.html" aria-current="page" style="background: #f2f2f2; color: #222222; font-weight: 600;"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2v4M13 2v4M5 6h10v3a5 5 0 0 1-10 0zM10 14v4"></path></svg>Connected systems</a>
+<a class="cnav" href="Team.dc.html"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="7" r="3"></circle><path d="M2 17c0-3 3-5 6-5s6 2 6 5M14 4a3 3 0 0 1 0 6M16 12c1.5.6 2.5 2 2.5 4"></path></svg>Team and access</a>
+<a class="cnav" href="#"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="16" height="12" rx="2"></rect><path d="M2 6l8 5 8-5"></path></svg>Notifications</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px;">
+<p class="cgroup">Developers</p>
+<a class="cnav" href="#"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6l-4 4 4 4M13 6l4 4-4 4"></path></svg>API and webhooks</a>
+</div>
+</nav>
+<div style="margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 16px 8px 0; border-top: 1px solid #ebebeb;"><span style="width: 36px; height: 36px; flex: none; border-radius: 9999px; background: #f2f2f2; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600;">BV</span><span style="display: flex; flex-direction: column;"><span style="font-size: 14px; font-weight: 600;">Bali Villa Collective</span><span style="font-size: 13px; color: #6a6a6a;">Owner</span></span></div>
+</aside>
+
+<div style="flex: 999 1 560px; min-width: 0;">
+<main style="max-width: 1280px; margin: 0 auto; padding: 40px 32px 64px; display: flex; flex-direction: column; gap: 32px;">
+
+<div style="display: flex; flex-direction: column; gap: 6px;">
+<h1 style="margin: 0; font-size: 28px; font-weight: 700; line-height: 1.2;">Connect a system</h1>
+<p style="margin: 0; font-size: 14px; color: #6a6a6a;">Link the system you use to run your property. It takes about 5 minutes.</p>
+</div>
+
+<ol aria-label="Steps" style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px;">
+<li style="display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 16px 0 8px; border-radius: 9999px; background: #222222; color: #ffffff; font-size: 14px; font-weight: 600;"><span style="width: 24px; height: 24px; border-radius: 9999px; background: #ffffff; color: #222222; display: flex; align-items: center; justify-content: center; font-size: 13px;">1</span>Choose your system</li>
+<li style="display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 16px 0 8px; border-radius: 9999px; border: 1px solid #dddddd; color: #6a6a6a; font-size: 14px; font-weight: 500;"><span style="width: 24px; height: 24px; border-radius: 9999px; background: #f2f2f2; color: #3f3f3f; display: flex; align-items: center; justify-content: center; font-size: 13px;">2</span>Sign in and allow access</li>
+<li style="display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 16px 0 8px; border-radius: 9999px; border: 1px solid #dddddd; color: #6a6a6a; font-size: 14px; font-weight: 500;"><span style="width: 24px; height: 24px; border-radius: 9999px; background: #f2f2f2; color: #3f3f3f; display: flex; align-items: center; justify-content: center; font-size: 13px;">3</span>Pick your properties</li>
+</ol>
+
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start;">
+
+<section aria-labelledby="sys-h" style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 16px;">
+<h2 id="sys-h" style="margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.18px;">Which system do you use?</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 16px;">
+<div style="border: 1px solid #dddddd; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 14px;"><div style="display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 17px; font-weight: 600;">Guesty</span><span style="font-size: 13px; color: #6a6a6a;">Villas and rentals</span></div><span style="font-size: 13px; color: #1f7a4d; font-weight: 500;">Connected · 1 property</span><button type="button" style="height: 40px; border: 1px solid #dddddd; border-radius: 8px; background: #ffffff; font: 500 14px Inter, sans-serif; color: #222222; cursor: pointer;">Add another account</button></div>
+<div style="border: 1px solid #dddddd; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 14px;"><div style="display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 17px; font-weight: 600;">Hostaway</span><span style="font-size: 13px; color: #6a6a6a;">Villas and rentals</span></div><span style="font-size: 13px; color: #1f7a4d; font-weight: 500;">Connected · 1 property</span><button type="button" style="height: 40px; border: 1px solid #dddddd; border-radius: 8px; background: #ffffff; font: 500 14px Inter, sans-serif; color: #222222; cursor: pointer;">Add another account</button></div>
+<div style="border: 1px solid #dddddd; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 14px;"><div style="display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 17px; font-weight: 600;">Cloudbeds</span><span style="font-size: 13px; color: #6a6a6a;">Hotels</span></div><span style="font-size: 13px; color: #1f7a4d; font-weight: 500;">Connected · 1 property</span><button type="button" style="height: 40px; border: 1px solid #dddddd; border-radius: 8px; background: #ffffff; font: 500 14px Inter, sans-serif; color: #222222; cursor: pointer;">Add another account</button></div>
+<div style="border: 1px solid #dddddd; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 14px;"><div style="display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 17px; font-weight: 600;">Mews</span><span style="font-size: 13px; color: #6a6a6a;">Hotels</span></div><span style="font-size: 13px; color: #1f7a4d; font-weight: 500;">Connected · 1 property</span><button type="button" style="height: 40px; border: 1px solid #dddddd; border-radius: 8px; background: #ffffff; font: 500 14px Inter, sans-serif; color: #222222; cursor: pointer;">Add another account</button></div>
+<div style="border: 1px solid #dddddd; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 14px;"><div style="display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 17px; font-weight: 600;">Apaleo</span><span style="font-size: 13px; color: #6a6a6a;">Hotels and serviced apartments</span></div><span style="font-size: 13px; color: #1f7a4d; font-weight: 500;">Connected · 1 property</span><button type="button" style="height: 40px; border: 1px solid #dddddd; border-radius: 8px; background: #ffffff; font: 500 14px Inter, sans-serif; color: #222222; cursor: pointer;">Add another account</button></div>
+<div style="border: 1px solid #dddddd; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 14px;"><div style="display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 17px; font-weight: 600;">eZee Absolute</span><span style="font-size: 13px; color: #6a6a6a;">Hotels</span></div><span style="font-size: 13px; color: #a35a00; font-weight: 500;">Connected · updates every 5 min</span><button type="button" style="height: 40px; border: 1px solid #dddddd; border-radius: 8px; background: #ffffff; font: 500 14px Inter, sans-serif; color: #222222; cursor: pointer;">Add another account</button></div>
+<div style="border: 1px dashed #c1c1c1; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 14px;"><div style="display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 17px; font-weight: 600;">Don't see yours?</span><span style="font-size: 13px; color: #6a6a6a;">Tell us which system you use and we will let you know when it is ready.</span></div><button type="button" style="height: 40px; border: 0; border-radius: 8px; background: #d9472b; font: 500 14px Inter, sans-serif; color: #ffffff; cursor: pointer;">Request a system</button></div>
+</div>
+</section>
+
+<aside aria-labelledby="next-h" style="flex: 1 1 320px; min-width: 0; border: 1px solid #dddddd; border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 14px;">
+<h2 id="next-h" style="margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.18px;">What happens next</h2>
+<ol style="margin: 0; padding: 0 0 0 20px; display: flex; flex-direction: column; gap: 12px; font-size: 15px; line-height: 1.45;">
+<li>You sign in to your system and allow pmsaggr to read your data.</li>
+<li>We bring in your current bookings, rooms and prices.</li>
+<li>From then on, changes show up here on their own.</li>
+</ol>
+<p style="margin: 0; padding-top: 12px; border-top: 1px solid #ebebeb; font-size: 14px; color: #3f3f3f;">We never change anything in your system unless you approve it.</p>
+</aside>
+
+</div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1200}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
